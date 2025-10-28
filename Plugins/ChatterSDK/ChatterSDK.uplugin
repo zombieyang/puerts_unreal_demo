@@ -1,0 +1,28 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0.0",
+  "FriendlyName": "ChatterSDK",
+  "Description": "Initializes a Puerts JS env on editor startup and runs a plugin JS script.",
+  "Category": "Scripting",
+  "CreatedBy": "Chatter",
+  "CreatedByURL": "",
+  "DocsURL": "",
+  "MarketplaceURL": "",
+  "SupportURL": "",
+  "CanContainContent": true,
+  "IsBetaVersion": false,
+  "IsExperimentalVersion": false,
+  "EnabledByDefault": true,
+  "RequiresBuildPlatform": false,
+  "Modules": [
+    {
+      "Name": "ChatterSDK",
+      "Type": "Editor",
+      "LoadingPhase": "PostEngineInit"
+    }
+  ],
+  "Plugins": [
+    { "Name": "Puerts", "Enabled": true }
+  ]
+}

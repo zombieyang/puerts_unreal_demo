@@ -87,6 +87,9 @@ PRAGMA_ENABLE_UNDEFINED_IDENTIFIER_WARNINGS
 
 #if defined(WITH_WEBSOCKET)
 void InitWebsocketPPWrap(v8::Local<v8::Context> Context);
+void InitWebsocketPPServerWrap(v8::Local<v8::Context> Context);
+// Force shutdown all websocket servers when JsEnv is torn down
+void ShutdownWebsocketPPServers();
 #endif
 
 namespace PUERTS_NAMESPACE
@@ -687,6 +690,8 @@ FJsEnvImpl::FJsEnvImpl(std::shared_ptr<IJSModuleLoader> InModuleLoader, std::sha
 #if defined(WITH_WEBSOCKET)
     InitWebsocketPPWrap(Context);
     ExecuteModule("puerts/websocketpp.js");
+    InitWebsocketPPServerWrap(Context);
+    ExecuteModule("puerts/websocketpp_server.js");
 #endif
 #ifdef WITH_QUICKJS
     auto rt = Isolate->runtime_;
@@ -697,6 +702,10 @@ FJsEnvImpl::FJsEnvImpl(std::shared_ptr<IJSModuleLoader> InModuleLoader, std::sha
 // #lizard forgives
 FJsEnvImpl::~FJsEnvImpl()
 {
+#if defined(WITH_WEBSOCKET)
+    // Ensure Puerts-owned websocket servers are fully released before tearing down V8
+    ShutdownWebsocketPPServers();
+#endif
 #if USE_WASM3
     PuertsWasmRuntimeList.Empty();
     PuertsWasmEnv.reset();

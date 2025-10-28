@@ -1,0 +1,21 @@
+{
+  "compilerOptions": {
+    "target": "es2019",
+    "module": "commonjs",
+    "strict": true,
+    "sourceMap": true,
+    "declaration": false,
+    "skipLibCheck": true,
+    "typeRoots": [
+      "../../Typing",
+      "../../node_modules/@types",
+      "./TypeScript/types"
+    ],
+    "rootDir": "TypeScript",
+    "outDir": "Content/JavaScript"
+  },
+  "include": [
+    "TypeScript/**/*"
+  ]
+}
+
